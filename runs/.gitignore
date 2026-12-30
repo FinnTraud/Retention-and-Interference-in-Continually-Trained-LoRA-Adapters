@@ -1,0 +1,4 @@
+# Run outputs stay local. Commit only selected summaries on purpose (git add -f).
+*
+!.gitignore
+!README.md

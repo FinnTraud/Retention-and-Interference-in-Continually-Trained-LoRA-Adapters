@@ -1,0 +1,15 @@
+# E3: interference from the same topic. Probe facts and interfering facts are all about food.
+name: e3_similarity_same_topic
+condition: single_adapter
+description: Probe and interference both from topic food.
+seeds: [0, 1, 2]
+
+model:
+  name: Qwen/Qwen2.5-0.5B
+  dtype: float32
+
+data:
+  probe_facts: 50
+  probe_topics: [food]
+  interference_topics: [food]
+  stages: [50, 100, 200, 500]

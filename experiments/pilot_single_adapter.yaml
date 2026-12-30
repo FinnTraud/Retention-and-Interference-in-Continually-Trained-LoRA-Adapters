@@ -1,0 +1,32 @@
+# Pilot: does the whole pipeline work, and does a first forgetting curve appear?
+# One adapter learns 50 probe facts, then 50 / 100 / 200 / 500 interfering facts in total.
+name: pilot_single_adapter
+condition: single_adapter
+description: Smoke test of the full pipeline on one seed.
+seeds: [0]
+
+model:
+  name: Qwen/Qwen2.5-0.5B
+  dtype: float32        # GTX 1060: no bf16, slow fp16
+  max_length: 64
+
+lora:
+  rank: 8
+  alpha: 16
+  target_modules: [q_proj, v_proj]
+
+train:
+  learning_rate: 2.0e-4
+  epochs_per_stage: 5
+  batch_size: 8
+  replay_fraction: 0.0
+
+data:
+  facts_file: data/pilot/facts.jsonl
+  probe_facts: 50
+  train_paraphrases: 3
+  stages: [50, 100, 200, 500]
+
+eval:
+  max_new_tokens: 12
+  held_out_paraphrase: true

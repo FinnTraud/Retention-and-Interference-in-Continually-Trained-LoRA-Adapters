@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lora-retention"
+version = "0.1.0"
+description = "Retention and interference in continually trained LoRA adapters"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+# Training and evaluation. Install torch first with the CUDA build that fits your GPU driver.
+train = ["torch>=2.1", "transformers>=4.44", "peft>=0.12", "accelerate>=0.33", "safetensors", "sentence-transformers>=3"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+lora-retention = "lora_retention.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
